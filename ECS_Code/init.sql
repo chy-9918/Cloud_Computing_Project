@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS poster_db; USE poster_db; CREATE TABLE IF NOT EXISTS submissions ( id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(100), description TEXT, filename 
+    VARCHAR(100), status VARCHAR(20) DEFAULT 'PENDING', note TEXT
+);

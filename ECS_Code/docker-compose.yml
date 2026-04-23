@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  db_service:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: poster_db
+    volumes:
+      - ./data_service/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  workflow_service:
+    build: ./workflow_service
+    depends_on:
+      - db_service
+    restart: always
+
+  presentation_service:
+    build: ./presentation_service
+    ports:
+      - "80:80"
+    depends_on:
+      - workflow_service
+    restart: always

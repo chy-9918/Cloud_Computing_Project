@@ -1,0 +1,5 @@
+FROM python:3.9-slim
+RUN pip install flask oss2 pymysql -i https://pypi.tuna.tsinghua.edu.cn/simple
+COPY . /app
+WORKDIR /app
+CMD ["python", "app.py"]

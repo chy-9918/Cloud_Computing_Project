@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Poster Studio</title></head>
+<body style="padding:20px; font-family: sans-serif;">
+    <h1>Creator Cloud Studio</h1>
+    <div style="background:#f4f4f4; padding:15px; border-radius:8px;">
+        <p><b>1. 提交海报信息</b></p>
+        标题: <input type="text" id="title" style="width:300px"><br><br>
+        描述: <textarea id="desc" style="width:300px; height:80px" placeholder="至少30字"></textarea><br><br>
+        文件名: <input type="text" id="fname" placeholder="例如: poster.jpg"><br><br>
+        <button onclick="submitData()" style="padding:10px 20px; cursor:pointer">提交海报</button>
+    </div>
+    <hr>
+    <div id="result" style="color:blue; font-weight:bold">等待提交...</div>
+
+    <script>
+        async function submitData() {
+            const payload = {
+                title: document.getElementById('title').value,
+                description: document.getElementById('desc').value,
+                filename: document.getElementById('fname').value
+            };
+            document.getElementById('result').innerHTML = "正在提交，请稍候...";
+            try {
+                const res = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const out = await res.json();
+                if (out.id) {
+                    document.getElementById('result').innerHTML = " 提交成功！ID 为: " + out.id + "。<br>请稍后去数据库验证 Serverless 是否将其状态改为 READY 或 NEEDS REVISION。";
+                } else {
+                    document.getElementById('result').innerHTML = " 提交失败: " + JSON.stringify(out);
+                }
+            } catch (e) {
+                document.getElementById('result').innerHTML = " 网络错误";
+            }
+        }
+    </script>
+</body>
+</html>
